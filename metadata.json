@@ -1,0 +1,6 @@
+{
+  "name": "HourlyPayCue — US Hourly Wage to Take-Home Pay & Overtime Calculator",
+  "description": "100% client-side US hourly wage to take-home pay, 1.5x overtime, federal/FICA/state tax, pre-tax deductions & true net hourly rate calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
