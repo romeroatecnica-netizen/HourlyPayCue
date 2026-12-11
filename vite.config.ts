@@ -8,6 +8,7 @@ const ROOT_DIR = import.meta.dirname;
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

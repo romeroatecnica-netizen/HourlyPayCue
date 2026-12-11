@@ -1,9 +1,10 @@
 import { SupportedLang, SUPPORTED_LANGUAGES, TranslationBundle } from '../i18n/translations';
 
-export const CANONICAL_ORIGIN = 'https://hourlypaycue.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/us/hourlypaycue';
+export const CANONICAL_URL = `${CANONICAL_ORIGIN}/`;
 
 export function getCanonicalUrl(lang: SupportedLang): string {
-  return lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  return lang === 'en' ? CANONICAL_URL : `${CANONICAL_URL}?lang=${lang}`;
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -48,7 +49,7 @@ export function syncHeadSeoAndSchema(lang: SupportedLang, t: TranslationBundle) 
   upsertMeta('name', 'twitter:description', t.seo.description);
 
   upsertLink('canonical', canonicalUrl);
-  upsertLink('alternate', `${CANONICAL_ORIGIN}/`, 'x-default');
+  upsertLink('alternate', CANONICAL_URL, 'x-default');
   for (const item of SUPPORTED_LANGUAGES) {
     upsertLink('alternate', getCanonicalUrl(item.code), item.code);
   }
@@ -57,8 +58,13 @@ export function syncHeadSeoAndSchema(lang: SupportedLang, t: TranslationBundle) 
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'HourlyPayCue',
+      '@id': `${canonicalUrl}#webapp`,
       url: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      name: 'HourlyPayCue',
       inLanguage: lang,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All',
@@ -73,6 +79,12 @@ export function syncHeadSeoAndSchema(lang: SupportedLang, t: TranslationBundle) 
     {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
+      '@id': `${canonicalUrl}#howto`,
+      url: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
       name: t.editorial.section1Title,
       inLanguage: lang,
       step: [
@@ -96,6 +108,12 @@ export function syncHeadSeoAndSchema(lang: SupportedLang, t: TranslationBundle) 
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      url: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
       inLanguage: lang,
       mainEntity: t.editorial.faqs.map((faq) => ({
         '@type': 'Question',

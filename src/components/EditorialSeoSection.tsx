@@ -154,10 +154,10 @@ export const EditorialSeoSection: React.FC<EditorialSeoSectionProps> = ({ t }) =
             <p className="text-xs text-slate-500">
               HourlyPayCue · Canonical URL:{' '}
               <a
-                href="https://hourlypaycue.bastelar.com/"
+                href="https://bastelar.com/us/hourlypaycue/"
                 className="text-[#1E40AF] hover:underline"
               >
-                https://hourlypaycue.bastelar.com/
+                https://bastelar.com/us/hourlypaycue/
               </a>
             </p>
           </div>
